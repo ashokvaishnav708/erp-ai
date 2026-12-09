@@ -1,3 +1,8 @@
 <template>
-  <h1 class="text-3xl bold">Hello World!</h1>
+  <UApp>
+    <RouterView />
+  </UApp>
 </template>
+
+<script setup lang="ts">
+</script>
