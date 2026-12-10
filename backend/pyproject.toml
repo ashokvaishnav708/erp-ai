@@ -1,0 +1,18 @@
+[project]
+name = "erp-ai-backend"
+version = "0.1.0"
+description = "AI features on top of a mock ERP"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.166.0",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]
+
+[tool.uv]
+package = false                  # an app, not a library: uv only manages the environment

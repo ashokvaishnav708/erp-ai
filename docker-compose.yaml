@@ -1,0 +1,30 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - 8000:8000
+    volumes:
+      - ./backend:/app
+      - erp_data:/data
+    networks:
+      - erp-ai
+  
+  frontend:
+    build: ./frontend
+    ports: 
+      - 5173:5173
+    environment:
+      API_TARGET: http://backend:8000
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/index.html:/app/index.html
+    depends_on: 
+      - backend
+    networks:
+      - erp-ai
+
+networks:
+  erp-ai:
+
+volumes:
+  erp_data:
