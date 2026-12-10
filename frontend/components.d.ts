@@ -13,5 +13,11 @@ declare module 'vue' {
   export interface GlobalComponents {
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    UApp: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.1_5ea5cf684f997a77c3e22be6760a03e2/node_modules/@nuxt/ui/dist/runtime/components/App.vue')['default']
+    UButton: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.1_5ea5cf684f997a77c3e22be6760a03e2/node_modules/@nuxt/ui/dist/runtime/components/Button.vue')['default']
+    UCard: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.1_5ea5cf684f997a77c3e22be6760a03e2/node_modules/@nuxt/ui/dist/runtime/components/Card.vue')['default']
+    UFooter: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.1_5ea5cf684f997a77c3e22be6760a03e2/node_modules/@nuxt/ui/dist/runtime/components/Footer.vue')['default']
+    UHeader: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.1_5ea5cf684f997a77c3e22be6760a03e2/node_modules/@nuxt/ui/dist/runtime/components/Header.vue')['default']
+    UNavigationMenu: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.1_5ea5cf684f997a77c3e22be6760a03e2/node_modules/@nuxt/ui/dist/runtime/components/NavigationMenu.vue')['default']
   }
 }
