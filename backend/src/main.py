@@ -1,6 +1,15 @@
 from fastapi import FastAPI
 import uvicorn
+from contextlib import asynccontextmanager
 
+from db.db import init_db
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    init_db()
+    yield
+    
 app = FastAPI(title="ERP-AI")
 
 @app.get("/")
