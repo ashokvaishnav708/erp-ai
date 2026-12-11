@@ -4,7 +4,9 @@ version = "0.1.0"
 description = "AI features on top of a mock ERP"
 requires-python = ">=3.11"
 dependencies = [
+    "alembic>=1.20.1",
     "fastapi>=0.166.0",
+    "sqlalchemy>=2.1.10",
     "uvicorn[standard]>=0.56.0",
 ]
 
