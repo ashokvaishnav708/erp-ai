@@ -13,3 +13,5 @@ class Config(BaseSettings):
     @property
     def db_url(self):
         return f"sqlite:///{ROOT_DIR}/data/{self.db_name}"
+
+config = Config()
