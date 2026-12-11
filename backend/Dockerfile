@@ -15,4 +15,4 @@ COPY . .
 
 EXPOSE 8000
 
-CMD ["uv", "run", "src/main.py", "--reload"]
+CMD ["uv", "run", "src/main.py"]
