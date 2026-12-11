@@ -1,8 +1,8 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
-from src.config import DB_PATH
+from src.core.config import config
 
-engine = create_engine(DB_PATH)
+engine = create_engine(config.db_url)
 SessionLocal = sessionmaker(bind=engine, autoflush=False)
 
 Base = declarative_base()
