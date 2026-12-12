@@ -2,7 +2,7 @@ from .base import Base, OptionalStr
 
 class PurchaseOrder(Base):
     number: str
-    supplier_ref: str
+    supplier: str
     status: str
     ordered_at: str
     expected_at: OptionalStr
