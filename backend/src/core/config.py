@@ -5,6 +5,7 @@ ROOT_DIR = Path(__file__).resolve().parents[2]
 
 from pydantic_settings import BaseSettings
 
+
 class Config(BaseSettings):
     app_name: str = "erp-backend"
     debug: bool = False
@@ -18,5 +19,6 @@ class Config(BaseSettings):
     @property
     def seeds_path(self):
         return ROOT_DIR / self.seeds_dir_name
+
 
 config = Config()

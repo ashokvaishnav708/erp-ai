@@ -1,5 +1,6 @@
 from .base import Base, OptionalStr
 
+
 class PurchaseOrder(Base):
     number: str
     supplier: str

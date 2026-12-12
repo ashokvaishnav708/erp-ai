@@ -4,6 +4,7 @@ from collections.abc import Sequence
 
 from db.schema import sales_weekly
 
+
 class SalesWeeklyRepository:
     """sales_weekly is a Core table, so this returns rows, not model objects."""
 

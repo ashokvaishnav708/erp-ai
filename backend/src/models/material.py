@@ -1,5 +1,6 @@
 from .base import Base, OptionalStr
 
+
 class Material(Base):
     sku: str
     name: str
