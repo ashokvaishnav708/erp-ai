@@ -3,10 +3,12 @@ from contextlib import asynccontextmanager
 import uvicorn
 from core.config import config
 from core.logging import setup_logging
-from db.db import init_db
+from db.db import get_db, init_db
 from db.seeds import DatabaseSeeds
 from erp_source.csv import CSVSource
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
+from services.material import MaterialService
+from sqlalchemy.orm import Session
 
 setup_logging()
 
@@ -38,5 +40,12 @@ def load_data():
     return {"status": "ok"}
 
 
+@app.get("/api/get_materials")
+def get_materials(session: Session = Depends(get_db)):
+    material_service = MaterialService(session=session)
+    materials = material_service.get_materials()
+    return {"status": "ok", "materials": len(materials)}
+
+
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=8000, log_level="info", reload=True)
+    uvicorn.run(app, host="0.0.0.0", port=8000, log_level="info")
