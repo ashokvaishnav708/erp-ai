@@ -1,4 +1,4 @@
-from base import Base, OptionalStr
+from .base import Base, OptionalStr
 
 class PurchaseOrder(Base):
     number: str

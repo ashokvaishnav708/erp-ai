@@ -1,4 +1,4 @@
-from base import Base
+from .base import Base
 
 class POLine(Base):
     po_number: str
