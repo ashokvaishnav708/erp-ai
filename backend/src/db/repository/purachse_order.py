@@ -1,6 +1,6 @@
 from sqlalchemy import select
 
-from base import BaseRepository
+from .base import BaseRepository
 from db.schema import PurchaseOrder
 
 class PurchaseOrderRepository(BaseRepository):
