@@ -1,12 +1,13 @@
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, Text, Float
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
-from src.core.config import config
+from core.config import config, ROOT_DIR
 
+(ROOT_DIR / "data").mkdir(exist_ok=True)
 engine = create_engine(config.db_url)
 SessionLocal = sessionmaker(bind=engine, autoflush=False)
 
 class Base(DeclarativeBase):
-    pass
+    type_annotation_map = {str: Text, float: Float}
 
 def create_tables():
     Base.metadata.create_all(bind=engine)

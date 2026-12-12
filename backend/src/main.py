@@ -12,7 +12,7 @@ async def lifespan(app: FastAPI):
     init_db()
     yield
 
-app = FastAPI(title="ERP-AI")
+app = FastAPI(title="ERP-AI", lifespan=lifespan)
 
 @app.get("/")
 def root():
