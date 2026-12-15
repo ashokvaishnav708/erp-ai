@@ -1,7 +1,7 @@
+from db.schema import Material
 from sqlalchemy import select
 
 from .base import BaseRepository
-from db.schema import Material
 
 
 class MaterialRepository(BaseRepository):

@@ -1,7 +1,7 @@
+from db.schema import Meta
 from sqlalchemy import select
 
 from .base import BaseRepository
-from db.schema import Meta
 
 
 class MetaRepository(BaseRepository):
