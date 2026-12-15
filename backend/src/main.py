@@ -21,11 +21,6 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="ERP-AI", lifespan=lifespan)
 
 
-@app.get("/")
-def root():
-    return {"status": "ok"}
-
-
 @app.get("/api/health")
 def health():
     return {"status": "ok"}
