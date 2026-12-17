@@ -16,7 +16,7 @@ export type Material = {
   unitCost: number;
 };
 
-export function getParsedData(
+export function getMaterialsParsed(
   materialsFromServer: MaterialFromServer[],
 ): Material[] {
   return materialsFromServer.map<Material>((material) => {
