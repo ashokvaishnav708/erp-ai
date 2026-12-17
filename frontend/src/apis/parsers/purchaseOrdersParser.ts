@@ -1,5 +1,3 @@
-import { Parser } from "./parser";
-
 export type PurchaseOrderFromServer = {
   id: number;
   number: string;
@@ -22,33 +20,15 @@ export type PurchaseOrder = {
   note?: string;
 };
 
-export class PurchaseOrdersParser extends Parser<
-  PurchaseOrderFromServer,
-  PurchaseOrder
-> {
-  getParsedData(): ({ id: number } & PurchaseOrder)[] {
-    return this.getAPIData().map(
-      ({
-        id,
-        number,
-        ordered_at,
-        status,
-        supplier,
-        expected_at,
-        note,
-        received_at,
-      }) => {
-        return {
-          id,
-          number,
-          supplier,
-          status,
-          orderedAt: ordered_at,
-          expectedAt: expected_at,
-          receivedAt: received_at,
-          note,
-        };
-      },
-    );
-  }
+export function getPurchaseOrdersParsed(
+  purchaseOrdersFromServer: PurchaseOrderFromServer[],
+): PurchaseOrder[] {
+  return purchaseOrdersFromServer.map((purchaseOrder) => {
+    return {
+      ...purchaseOrder,
+      orderedAt: purchaseOrder.ordered_at,
+      expectedAt: purchaseOrder.expected_at,
+      receivedAt: purchaseOrder.received_at,
+    };
+  });
 }

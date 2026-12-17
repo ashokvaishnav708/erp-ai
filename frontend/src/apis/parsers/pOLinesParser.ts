@@ -1,5 +1,3 @@
-import { Parser } from "./parser";
-
 export type POLineFromServer = {
   id: number;
   po_number: string;
@@ -20,20 +18,17 @@ export type POLine = {
   unitPrice: number;
 };
 
-export class POLinesParser extends Parser<POLineFromServer, POLine> {
-  getParsedData(): ({ id: number } & POLine)[] {
-    return this.getAPIData().map<POLine>(
-      ({ id, po_number, qty, qty_invoiced, qty_received, sku, unit_price }) => {
-        return {
-          id,
-          pONumber: po_number,
-          quantity: qty,
-          sku,
-          quantityInvoiced: qty_invoiced,
-          quantityReceived: qty_received,
-          unitPrice: unit_price,
-        };
-      },
-    );
-  }
+export function getPOLinesParsed(
+  pOLineFromServer: POLineFromServer[],
+): POLine[] {
+  return pOLineFromServer.map<POLine>((pOLine) => {
+    return {
+      ...pOLine,
+      pONumber: pOLine.po_number,
+      quantity: pOLine.qty,
+      quantityInvoiced: pOLine.qty_invoiced,
+      quantityReceived: pOLine.qty_received,
+      unitPrice: pOLine.unit_price,
+    };
+  });
 }
