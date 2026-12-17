@@ -20,7 +20,7 @@ export type Overview = {
   suppliers: Supplier[];
   pOLines: POLine[];
   purchaseOrders: PurchaseOrder[];
-  latest?: string;
+  latest?: Date;
 };
 
 export function useOverview() {
@@ -59,7 +59,7 @@ export function useOverview() {
         );
       }
       if ("latest" in data) {
-        overviewData.value.latest = data.latest as string;
+        overviewData.value.latest = new Date(data.latest as string);
       }
     } catch (err) {
       console.log("Error loading overview data: ", err);

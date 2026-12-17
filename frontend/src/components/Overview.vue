@@ -7,13 +7,22 @@
         
 </template>
 <script setup lang="ts">
-import { api } from '../apis/api';
+import { watch } from 'vue';
+import { useOverview } from '../compositions/useOverview';
 
+const { isLoading, fetchOverviewData, overviewData } = useOverview();
 
-const materials = [];
+watch(isLoading, () => {
+    if (isLoading.value === false) {
+        console.log("Data loaded");
+    }
+    else {
+        console.log("loading");
+    }
+});
 
-const { data } = await api.get('/overview');
+await fetchOverviewData();
 
-console.log(data);
+console.log(overviewData.value);
 
 </script>
