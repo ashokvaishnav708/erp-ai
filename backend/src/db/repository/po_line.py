@@ -1,7 +1,7 @@
+from db.schema import POLine
 from sqlalchemy import select
 
 from .base import BaseRepository
-from db.schema import POLine
 
 
 class POLineRepository(BaseRepository):

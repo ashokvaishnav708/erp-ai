@@ -1,5 +1,6 @@
-from base import BaseService
 from db.repository.sales_weekly import SalesWeeklyRepository
+
+from .base import BaseService
 
 
 class SalesWeeklyService(BaseService):

@@ -1,7 +1,7 @@
+from db.schema import Stock
 from sqlalchemy import select
 
 from .base import BaseRepository
-from db.schema import Stock
 
 
 class StockRepository(BaseRepository):

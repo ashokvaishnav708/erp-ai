@@ -1,8 +1,8 @@
-from sqlalchemy import Row, select
-from sqlalchemy.orm import Session
 from collections.abc import Sequence
 
 from db.schema import sales_weekly
+from sqlalchemy import Row, select
+from sqlalchemy.orm import Session
 
 
 class SalesWeeklyRepository:

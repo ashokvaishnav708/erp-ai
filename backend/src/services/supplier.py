@@ -1,5 +1,6 @@
-from base import BaseService
 from db.repository.supplier import SupplierRepository
+
+from .base import BaseService
 
 
 class SupplierService(BaseService):
