@@ -21,14 +21,17 @@ export type POLine = {
 export function getPOLinesParsed(
   pOLineFromServer: POLineFromServer[],
 ): POLine[] {
-  return pOLineFromServer.map<POLine>((pOLine) => {
-    return {
-      ...pOLine,
-      pONumber: pOLine.po_number,
-      quantity: pOLine.qty,
-      quantityInvoiced: pOLine.qty_invoiced,
-      quantityReceived: pOLine.qty_received,
-      unitPrice: pOLine.unit_price,
-    };
-  });
+  return pOLineFromServer.map<POLine>(
+    ({ id, po_number, sku, qty, qty_invoiced, qty_received, unit_price }) => {
+      return {
+        id,
+        sku,
+        pONumber: po_number,
+        quantity: qty,
+        quantityInvoiced: qty_invoiced,
+        quantityReceived: qty_received,
+        unitPrice: unit_price,
+      };
+    },
+  );
 }

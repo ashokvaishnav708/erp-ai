@@ -19,12 +19,16 @@ export type Material = {
 export function getMaterialsParsed(
   materialsFromServer: MaterialFromServer[],
 ): Material[] {
-  return materialsFromServer.map<Material>((material) => {
-    return {
-      ...material,
-      leadTimeDays: material.lead_time_days,
-      supplierId: material.supplier_id,
-      unitCost: material.unit_cost,
-    };
-  });
+  return materialsFromServer.map<Material>(
+    ({ id, name, sku, supplier_id, unit_cost, lead_time_days }) => {
+      return {
+        id,
+        name,
+        sku,
+        leadTimeDays: lead_time_days,
+        supplierId: supplier_id,
+        unitCost: unit_cost,
+      };
+    },
+  );
 }

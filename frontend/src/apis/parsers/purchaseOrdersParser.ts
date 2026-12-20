@@ -23,12 +23,27 @@ export type PurchaseOrder = {
 export function getPurchaseOrdersParsed(
   purchaseOrdersFromServer: PurchaseOrderFromServer[],
 ): PurchaseOrder[] {
-  return purchaseOrdersFromServer.map((purchaseOrder) => {
-    return {
-      ...purchaseOrder,
-      orderedAt: purchaseOrder.ordered_at,
-      expectedAt: purchaseOrder.expected_at,
-      receivedAt: purchaseOrder.received_at,
-    };
-  });
+  return purchaseOrdersFromServer.map(
+    ({
+      id,
+      number,
+      supplier,
+      status,
+      ordered_at,
+      expected_at,
+      received_at,
+      note,
+    }) => {
+      return {
+        id,
+        number,
+        supplier,
+        status,
+        note,
+        orderedAt: ordered_at,
+        expectedAt: expected_at,
+        receivedAt: received_at,
+      };
+    },
+  );
 }
