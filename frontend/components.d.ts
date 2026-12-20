@@ -22,5 +22,6 @@ declare module 'vue' {
     UHeader: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.1_5ea5cf684f997a77c3e22be6760a03e2/node_modules/@nuxt/ui/dist/runtime/components/Header.vue')['default']
     UMain: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.1_5ea5cf684f997a77c3e22be6760a03e2/node_modules/@nuxt/ui/dist/runtime/components/Main.vue')['default']
     UNavigationMenu: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.1_5ea5cf684f997a77c3e22be6760a03e2/node_modules/@nuxt/ui/dist/runtime/components/NavigationMenu.vue')['default']
+    UTable: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.1_5ea5cf684f997a77c3e22be6760a03e2/node_modules/@nuxt/ui/dist/runtime/components/Table.vue')['default']
   }
 }
