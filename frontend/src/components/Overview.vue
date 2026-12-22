@@ -29,13 +29,4 @@ const tabsItems = computed(() =>  Object.keys(overviewData.value).reduce<TabsIte
     }, [])
 ); 
 
-const tableData = computed(() =>  Object.keys(overviewData.value).reduce((acc, key) => {
-        if (key === 'latest') return acc;
-        acc = [...acc, [...overviewData.value[key]]];
-        return acc;
-    }, [])
-); 
-
-console.log(tableData.value);
-
 </script>
