@@ -1,5 +1,6 @@
-from base import BaseService
 from db.repository.meta import MetaRepository
+
+from .base import BaseService
 
 
 class MetaService(BaseService):

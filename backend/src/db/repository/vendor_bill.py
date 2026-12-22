@@ -1,7 +1,7 @@
+from db.schema import VendorBill
 from sqlalchemy import select
 
 from .base import BaseRepository
-from db.schema import VendorBill
 
 
 class VendorBillRepository(BaseRepository):

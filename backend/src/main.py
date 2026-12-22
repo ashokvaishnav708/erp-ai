@@ -3,12 +3,11 @@ from contextlib import asynccontextmanager
 import uvicorn
 from core.config import config
 from core.logging import setup_logging
-from db.db import get_db, init_db
+from db.db import init_db
 from db.seeds import DatabaseSeeds
 from erp_source.csv import CSVSource
-from fastapi import Depends, FastAPI
-from services.material import MaterialService
-from sqlalchemy.orm import Session
+from fastapi import FastAPI
+from routes.overview import overview_router
 
 setup_logging()
 
@@ -20,11 +19,6 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="ERP-AI", lifespan=lifespan)
-
-
-@app.get("/")
-def root():
-    return {"status": "ok"}
 
 
 @app.get("/api/health")
@@ -40,11 +34,7 @@ def load_data():
     return {"status": "ok"}
 
 
-@app.get("/api/get_materials")
-def get_materials(session: Session = Depends(get_db)):
-    material_service = MaterialService(session=session)
-    materials = material_service.get_materials()
-    return {"status": "ok", "materials": len(materials)}
+app.include_router(overview_router)
 
 
 if __name__ == "__main__":

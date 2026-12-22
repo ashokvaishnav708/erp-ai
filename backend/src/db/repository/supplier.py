@@ -1,7 +1,7 @@
+from db.schema import Supplier
 from sqlalchemy import select
 
 from .base import BaseRepository
-from db.schema import Supplier
 
 
 class SupplierRepository(BaseRepository):

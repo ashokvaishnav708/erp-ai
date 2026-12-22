@@ -1,5 +1,6 @@
-from base import BaseService
 from db.repository.stock import StockRepository
+
+from .base import BaseService
 
 
 class StockService(BaseService):
